@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Nutrition & Activité physique</title>
+</head>
+<body>
+    <section class="sect1">
+
+        <div class="head">
+            <h1>Nutrition & Activité physique</h1>
+            <p>Aider nous a comprendre les habitudes nutritionnelles et l'activité physique</p>
+        </div>
+
+        <form id="form" action="/enregistrer" method="POST">
+            <div class="items">
+
+                <div class="info">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+
+                    <div class="info-header">
+                        <h1>Informations personnelles</h1>
+                        <p>Veuillez remplir tous les champs pour participer a l'étude </p>
+                   </div>
+                </div>
+
+                <div class="contain">
+                    <div class="icon">
+                       <label for="number"> <i class="fa-solid fa-cake-candles"></i>  Age :</label>
+                       <input type="number" name="age" required value="23" >
+                    </div>
+
+                    <div class="icon">
+                      <label for="sexe"><i class="fa-solid fa-venus-mars"></i> Sexe :</label>
+                      <select name="sexe" id="sexe">
+                         <option value="homme">Homme</option>
+                         <option value="femme">Femme</option>
+                         <option value="autre">Autre</option>
+                      </select>
+                    </div>
+                </div>
+
+                <div class="contain">
+                    <div class="icon">
+                       <label for="text"> <i class="fa-solid fa-ruler"></i> Taille (cm) :</label>
+                       <input type="number" name="taille" required value="1.30" step="0.1">
+                    </div>
+
+                    <div class="icon">
+                       <label for="text"><i class="fa-solid fa-weight-scale"></i> Poids (kg) :</label>
+                       <input type="number" name="poids" required value="10" step="0.1">
+                    </div>
+            
+                </div>
+
+                <div class="contain">
+                    <div class="icon">
+                       <label for=""> <i class="fa-solid fa-dumbbell"></i> Séance de sport /sem :</label>
+                       <input type="number" required name="seances" value="3">
+                    </div>
+
+                    <div class="icon">
+                       <label for=""> <i class="fa-solid fa-moon"></i> Heures sommeil /jour :</label>
+                       <input type="number" required name="sommeil" value="3">
+                    </div>
+
+                </div>
+
+                <div class="contain">
+                    <div class="icon">
+                        <label for=""> <i class="fa-solid fa-moon"></i> Nombre de repas /jour :</label>
+                        <input type="number" required name="repas" value="4">
+                    </div>
+
+                    <div class="icon">
+                        <label for=""> <i class="fa-solid fa-apple-whole"></i> Nombre de fruits & légumes /jour :</label>
+                        <input type="number" required name="fruits" value="5">
+                    </div>
+
+                </div>
+
+                <div class="icon-btn">
+                    <button id="btnSubmit" type="submit"> <i class="fa-solid fa-paper-plane"></i> Enregistrer</button>
+                     <p> <i class="fa-solid fa-lock"></i>Vos données sont confidentielles et utilisées uniquement pour cette étude</p>
+                </div>
+            </div> 
+            
+        </form>
+    </section>
+</body>
+</html>

@@ -1,0 +1,317 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+}
+
+.head {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    height: 250px;
+    background: 
+        linear-gradient(135deg, rgba(46, 125, 50, 0.075), rgba(14, 206, 20, 0.226)),
+        url("/static/Asset/cacahuete.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+}
+
+.head h1{
+    color: white;
+    font-weight: bold;
+    font-size: 45px;
+}
+
+.head p{
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+
+/* partie formulaire */
+#form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+    position: relative;
+    overflow: hidden;  
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+#form::before {
+    content: "";
+    position: absolute;
+    background-image: url("/static/Asset/34a53d842276977f024443894ae220cb.jpg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 500px;    
+    margin-top: 200px;  
+    height: 100%;       
+    top: 0;
+    left: 0;            
+    opacity: 0.20;      
+}
+
+
+
+#form .items {
+    position: relative;
+    z-index: 1;         
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    border: 3px solid white;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+}
+.info{
+    display: flex;
+    justify-content: baseline;
+    align-items: baseline;
+    gap: 10px;
+    padding: 5px 20px;
+}
+
+.info-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    background: #e8f5e9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-icon i {
+    color: green;
+    font-size: 30px;
+}
+
+
+
+#form .items .contain {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 10px;
+}
+
+#form .items .contain .icon {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.contain .icon label {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.icon label i {
+    margin-right: 8px;
+    color: green;
+}
+.contain .icon input,
+.contain .icon select {
+    border: 2px solid #ccc;
+    width: 400px;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+.icon-btn{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.icon-btn button{
+    background-color: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+    width: 350px;
+    font-size: 18px;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+.icon-btn button:hover {
+    background-color: darkgreen;
+}
+
+.icon-btn button i {
+    margin-right: 8px;
+}
+
+.icon-btn p {
+    font-size: 13px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.icon-btn p i {
+    color: green;
+    font-size: 14px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+@media (max-width: 854px) {
+    
+      /* INPUTS & SELECT — pleine largeur */
+    .contain .icon input,
+    .contain .icon select {
+        width: 100%;
+        font-size: 16px;
+        padding: 10px;
+    }
+
+
+
+    /* FORMULAIRE */
+    #form {
+        padding: 10px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* images before/after → on les cache sur mobile, elles prennent trop de place */
+    #form::before,
+    #form::after {
+        display: none;
+    }
+
+    #form .items {
+        padding: 15px 10px;
+        gap: 15px;
+        border-radius: 12px;
+        width: 100%;
+    }
+
+
+}
+
+@media (max-width: 550px) {
+
+    /* HEADER */
+    .head {
+        height: 180px;
+        padding: 20px;
+    }
+    .head h1 {
+        font-size: 26px;
+        text-align: center;
+    }
+    .head p {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    /* FORMULAIRE */
+    #form {
+        padding: 10px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* images before/after → on les cache sur mobile, elles prennent trop de place */
+    #form::before,
+    #form::after {
+        display: none;
+    }
+
+    #form .items {
+        padding: 15px 10px;
+        gap: 15px;
+        border-radius: 12px;
+        width: 100%;
+    }
+
+    /* CHAMPS — empilés verticalement */
+    #form .items .contain {
+        display: flex;
+        justify-content: stretch;
+        gap: 15px;
+        padding: 5px 0;
+    }
+
+    /* INPUTS & SELECT — pleine largeur */
+    .contain .icon input,
+    .contain .icon select {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .contain .icon label {
+        font-size: 15px;
+    }
+
+    /* ICONE INFO */
+    .info {
+        padding: 5px 10px;
+    }
+    .info-icon {
+        width: 40px;
+        height: 40px;
+    }
+    .info-icon i {
+        font-size: 22px;
+    }
+
+    /* BOUTON */
+    .icon-btn button {
+        width: 100%;
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .icon-btn p{
+        font-size: 13px;
+    }
+
+    .info-header h1{
+        font-size: 24px;
+    }
+
+     .info-header p{
+        font-size: 14px;
+    }
+}
