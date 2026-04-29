@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,35 +10,30 @@
 </head>
 <body>
 
-    <!-- MENU HAMBURGER MOBILE -->
-<button class="menu-toggle" id="menuToggle">
-    <i class="fa-solid fa-bars"></i>
-</button>
+<!-- BOUTONS FLOTTANTS MOBILE -->
+<div class="floating-controls">
+    <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+    <button class="theme-toggle" id="themeToggle"><i class="fa-solid fa-moon"></i></button>
+</div>
 
-
-<!-- OVERLAY MOBILE -->
+<!-- OVERLAY -->
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <!-- SIDEBAR -->
-<aside class="sidebar">
+<aside class="sidebar" id="sidebar">
     <div class="sidebar-logo">
         <i class="fa-solid fa-leaf"></i>
         <span>NutriStat</span>
     </div>
-    
     <nav class="sidebar-nav">
         <a href="/formulaire" class="nav-item">
-            <i class="fa-solid fa-wpforms"></i>
-            <span>Formulaire</span>
+            <i class="fa-solid fa-wpforms"></i><span>Formulaire</span>
         </a>
-
         <a href="/analyse" class="nav-item active">
-            <i class="fa-solid fa-chart-bar"></i>
-            <span>Analyse</span>
+            <i class="fa-solid fa-chart-bar"></i><span>Analyse</span>
         </a>
-
     </nav>
-
+   
     <div class="sidebar-bottom">
         <div class="sidebar-user">
             <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
@@ -53,48 +48,59 @@
 <!-- MAIN -->
 <main class="main-content">
 
-    <!-- TOP BAR -->
     <header class="topbar">
         <div class="topbar-left">
-            <h1 class="page-title">Tableau de bord</h1>
-            <p class="page-sub">Nutrition & Activité physique —
-                <strong>{{ total }} participant(s)</strong>
-            </p>
+            <div>
+                <h1 class="page-title">Tableau de bord</h1>
+                <p class="page-sub">Nutrition & Activité physique —
+                    <strong>{{ total }} participant(s)</strong>
+                </p>
+            </div>
         </div>
         <div class="topbar-right">
             <div class="topbar-badge">
                 <i class="fa-solid fa-calendar-days"></i>
-                Analyse en temps réel
+                <span class="badge-text">Analyse en temps réel</span>
             </div>
             <div class="topbar-icon"><i class="fa-solid fa-bell"></i></div>
         </div>
     </header>
+
+    <!-- MESSAGES FLASH (succès / erreur) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+                <i class="fa-solid {% if category == 'success' %}fa-circle-check{% else %}fa-triangle-exclamation{% endif %}"></i>
+                {{ message }}
+                <button onclick="this.parentElement.remove()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
 
     {% if erreur or total == 0 %}
     <div class="empty-state">
         <div class="empty-icon"><i class="fa-solid fa-database"></i></div>
         <h2>Aucune donnée disponible</h2>
         <p>Remplissez d'abord le formulaire pour voir l'analyse.</p>
-        <a href="/" class="btn-primary">
+        <a href="/formulaire" class="btn-primary">
             <i class="fa-solid fa-arrow-left"></i> Aller au formulaire
         </a>
     </div>
 
     {% else %}
 
-    <!-- KPI CARDS -->
+    <!-- KPI -->
     <section class="kpi-section">
         <div class="kpi-card kpi-purple">
             <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
             <div class="kpi-body">
                 <div class="kpi-label">Participants</div>
                 <div class="kpi-value">{{ total }}</div>
-                <div class="kpi-trend trend-up">
-                    <i class="fa-solid fa-arrow-trend-up"></i> Total collecté
-                </div>
+                <div class="kpi-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> Total collecté</div>
             </div>
         </div>
-
         {% for s in stats %}
         {% if s.variable == "Âge (ans)" %}
         <div class="kpi-card kpi-blue">
@@ -129,35 +135,24 @@
         {% endfor %}
     </section>
 
-    <!-- STATS TABLE -->
+    <!-- TABLEAU STATS DESCRIPTIVES -->
     <section class="card table-card">
         <div class="card-header">
-            <div class="card-title">
-                <i class="fa-solid fa-table-list"></i>
-                Statistiques descriptives
-            </div>
+            <div class="card-title"><i class="fa-solid fa-table-list"></i> Statistiques descriptives</div>
             <div class="card-badge">{{ stats|length }} variables</div>
         </div>
         <div class="table-wrap">
             <table class="dash-table">
                 <thead>
                     <tr>
-                        <th>Variable</th>
-                        <th>N</th>
-                        <th>Moyenne</th>
-                        <th>Médiane</th>
-                        <th>Variance</th>
-                        <th>Écart-type</th>
-                        <th>Min</th>
-                        <th>Max</th>
+                        <th>Variable</th><th>N</th><th>Moyenne</th><th>Médiane</th>
+                        <th>Variance</th><th>Écart-type</th><th>Min</th><th>Max</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for s in stats %}
                     <tr>
-                        <td class="td-var">
-                            <span class="var-dot"></span>{{ s.variable }}
-                        </td>
+                        <td class="td-var"><span class="var-dot"></span>{{ s.variable }}</td>
                         <td><span class="td-n">{{ s.n }}</span></td>
                         <td><strong class="td-mean">{{ s.moyenne }}</strong></td>
                         <td>{{ s.mediane }}</td>
@@ -172,86 +167,51 @@
         </div>
     </section>
 
-    <!-- CHARTS -->
-    <div class="charts-header">
-        <i class="fa-solid fa-chart-pie"></i> Graphiques
-    </div>
+    
 
+    <!-- GRAPHIQUES -->
+    <div class="charts-header"><i class="fa-solid fa-chart-pie"></i> Graphiques</div>
     <div class="charts-grid">
         {% if graphiques.sexe %}
         <div class="card chart-card">
-            <div class="card-header">
-                <div class="card-title"><i class="fa-solid fa-venus-mars"></i> Répartition par sexe</div>
-            </div>
-            <div class="chart-img-wrap">
-                <img src="data:image/png;base64,{{ graphiques.sexe }}" alt="Sexe">
-            </div>
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-venus-mars"></i> Répartition par sexe</div></div>
+            <div class="chart-img-wrap"><img src="data:image/png;base64,{{ graphiques.sexe }}" alt="Sexe"></div>
         </div>
         {% endif %}
-
         {% if graphiques.age %}
         <div class="card chart-card">
-            <div class="card-header">
-                <div class="card-title"><i class="fa-solid fa-cake-candles"></i> Distribution des âges</div>
-            </div>
-            <div class="chart-img-wrap">
-                <img src="data:image/png;base64,{{ graphiques.age }}" alt="Age">
-            </div>
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-cake-candles"></i> Distribution des âges</div></div>
+            <div class="chart-img-wrap"><img src="data:image/png;base64,{{ graphiques.age }}" alt="Age"></div>
         </div>
         {% endif %}
-
         {% if graphiques.imc %}
         <div class="card chart-card">
-            <div class="card-header">
-                <div class="card-title"><i class="fa-solid fa-weight-scale"></i> Distribution IMC</div>
-            </div>
-            <div class="chart-img-wrap">
-                <img src="data:image/png;base64,{{ graphiques.imc }}" alt="IMC">
-            </div>
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-weight-scale"></i> Distribution IMC</div></div>
+            <div class="chart-img-wrap"><img src="data:image/png;base64,{{ graphiques.imc }}" alt="IMC"></div>
         </div>
         {% endif %}
-
         {% if graphiques.sport %}
         <div class="card chart-card">
-            <div class="card-header">
-                <div class="card-title"><i class="fa-solid fa-dumbbell"></i> Séances de sport</div>
-            </div>
-            <div class="chart-img-wrap">
-                <img src="data:image/png;base64,{{ graphiques.sport }}" alt="Sport">
-            </div>
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-dumbbell"></i> Séances de sport</div></div>
+            <div class="chart-img-wrap"><img src="data:image/png;base64,{{ graphiques.sport }}" alt="Sport"></div>
         </div>
         {% endif %}
-
         {% if graphiques.sommeil %}
         <div class="card chart-card">
-            <div class="card-header">
-                <div class="card-title"><i class="fa-solid fa-moon"></i> Heures de sommeil</div>
-            </div>
-            <div class="chart-img-wrap">
-                <img src="data:image/png;base64,{{ graphiques.sommeil }}" alt="Sommeil">
-            </div>
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-moon"></i> Heures de sommeil</div></div>
+            <div class="chart-img-wrap"><img src="data:image/png;base64,{{ graphiques.sommeil }}" alt="Sommeil"></div>
         </div>
         {% endif %}
-
         {% if graphiques.repas %}
         <div class="card chart-card">
-            <div class="card-header">
-                <div class="card-title"><i class="fa-solid fa-utensils"></i> Repas / jour</div>
-            </div>
-            <div class="chart-img-wrap">
-                <img src="data:image/png;base64,{{ graphiques.repas }}" alt="Repas">
-            </div>
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-utensils"></i> Repas / jour</div></div>
+            <div class="chart-img-wrap"><img src="data:image/png;base64,{{ graphiques.repas }}" alt="Repas"></div>
         </div>
         {% endif %}
-
         {% if graphiques.fruits %}
         <div class="card chart-card">
-            <div class="card-header">
-                <div class="card-title"><i class="fa-solid fa-apple-whole"></i> Fruits & légumes</div>
-            </div>
-            <div class="chart-img-wrap">
-                <img src="data:image/png;base64,{{ graphiques.fruits }}" alt="Fruits">
-            </div>
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-apple-whole"></i> Fruits & légumes</div></div>
+            <div class="chart-img-wrap"><img src="data:image/png;base64,{{ graphiques.fruits }}" alt="Fruits"></div>
         </div>
         {% endif %}
     </div>

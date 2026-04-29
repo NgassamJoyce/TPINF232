@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Modifier les informations</title>
+</head>
+<body>
+<section class="sect1">
+
+    <div class="head">
+        <h1>NUTRITION & ACTIVITE PHYSIQUE</h1>
+        <p>Aider nous a comprendre les habitudes nutritionnelles et l'activité physique</p>
+    </div>
+
+    <form id="form" action="/enregistrer_modification/{{ index }}" method="POST">
+        <div class="items">
+
+            <div class="info">
+                <div class="info-icon">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+                <div class="info-header">
+                    <h1>Informations personnelles</h1>
+                    <p>Modifiez les informations ci-dessous puis validez</p>
+                </div>
+            </div>
+
+            <div class="contain">
+                <div class="icon">
+                    <label for="age"><i class="fa-solid fa-cake-candles"></i> Âge :</label>
+                    <!--  Valeur pré-remplie depuis la BDD -->
+                    <input type="number" name="age" id="age" required
+                           value="{{ ligne.Age | int }}" min="1">
+                </div>
+                <div class="icon">
+                    <label for="sexe"><i class="fa-solid fa-venus-mars"></i> Sexe :</label>
+                    <select name="sexe" id="sexe">
+                        <option value="homme" {% if ligne.Sexe == "homme" %}selected{% endif %}>Homme</option>
+                        <option value="femme" {% if ligne.Sexe == "femme" %}selected{% endif %}>Femme</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="contain">
+                <div class="icon">
+                    <label for="taille"><i class="fa-solid fa-ruler"></i> Taille (m) :</label>
+                    <input type="number" name="taille" id="taille" required
+                           value="{{ ligne.Taille_cm }}" step="0.01" min="0.50" >
+                </div>
+                <div class="icon">
+                    <label for="poids"><i class="fa-solid fa-weight-scale"></i> Poids (kg) :</label>
+                    <input type="number" name="poids" id="poids" required
+                           value="{{ ligne.Poids_kg }}" step="0.1" min="10">
+                </div>
+            </div>
+
+            <div class="contain">
+                <div class="icon">
+                    <label for="seances"><i class="fa-solid fa-dumbbell"></i> Séances sport / sem :</label>
+                    <input type="number" name="seances" id="seances" required
+                           value="{{ ligne.Seances_sport | int }}" min="0">
+                </div>
+                <div class="icon">
+                    <label for="sommeil"><i class="fa-solid fa-moon"></i> Heures sommeil / jour :</label>
+                    <input type="number" name="sommeil" id="sommeil" required
+                           value="{{ ligne.Sommeil_h | int }}" min="1" >
+                </div>
+            </div>
+
+            <div class="contain">
+                <div class="icon">
+                    <label for="repas"><i class="fa-solid fa-utensils"></i> Nombre de repas / jour :</label>
+                    <input type="number" name="repas" id="repas" required
+                           value="{{ ligne.Repas_jour | int }}" min="1">
+                </div>
+                <div class="icon">
+                    <label for="fruits"><i class="fa-solid fa-apple-whole"></i> Fruits & légumes / jour :</label>
+                    <input type="number" name="fruits" id="fruits" required
+                           value="{{ ligne.Fruits_legumes | int }}" min="0" >
+                </div>
+            </div>
+
+            <div class="icon-btn">
+                <!-- Bouton enregistrer -->
+                <button type="submit">
+                    <i class="fa-solid fa-floppy-disk"></i> Enregistrer les modifications
+                </button>
+
+                <!-- Bouton annuler → retour au dashboard -->
+                <a href="/analyse" class="btn-annuler">
+                    <i class="fa-solid fa-xmark"></i> Annuler
+                </a>
+                <p>
+                    <i class="fa-solid fa-lock"></i>
+                    Vos données sont confidentielles et utilisées uniquement pour cette étude
+                </p>
+            </div>
+
+        </div>
+    </form>
+
+</section>
+</body>
+</html>

@@ -32,15 +32,14 @@
                 <div class="contain">
                     <div class="icon">
                        <label for="number"> <i class="fa-solid fa-cake-candles"></i>  Age :</label>
-                       <input type="number" name="age" required value="23" >
+                       <input type="number" name="age" id="age" required placeholder="Ex : 20" min="1">
                     </div>
 
                     <div class="icon">
                       <label for="sexe"><i class="fa-solid fa-venus-mars"></i> Sexe :</label>
-                      <select name="sexe" id="sexe">
+                      <select name="sexe" id="sexe" required>
                          <option value="homme">Homme</option>
                          <option value="femme">Femme</option>
-                         <option value="autre">Autre</option>
                       </select>
                     </div>
                 </div>
@@ -48,12 +47,12 @@
                 <div class="contain">
                     <div class="icon">
                        <label for="text"> <i class="fa-solid fa-ruler"></i> Taille (cm) :</label>
-                       <input type="number" name="taille" required value="1.30" step="0.1">
+                       <input type="number" name="taille" id="taille" required placeholder="Ex : 1.30" step="0.1" min="0.50">
                     </div>
 
                     <div class="icon">
                        <label for="text"><i class="fa-solid fa-weight-scale"></i> Poids (kg) :</label>
-                       <input type="number" name="poids" required value="10" step="0.1">
+                       <input type="number" name="poids" id="poids" required placeholder="Ex : 70" step="0.1" min="5">
                     </div>
             
                 </div>
@@ -61,12 +60,12 @@
                 <div class="contain">
                     <div class="icon">
                        <label for=""> <i class="fa-solid fa-dumbbell"></i> Séance de sport /sem :</label>
-                       <input type="number" required name="seances" value="3">
+                       <input type="number" required name="seances" id="seances" placeholder="Ex: 2" min="0">
                     </div>
 
                     <div class="icon">
                        <label for=""> <i class="fa-solid fa-moon"></i> Heures sommeil /jour :</label>
-                       <input type="number" required name="sommeil" value="3">
+                       <input type="number" required name="sommeil" id="sommeil" placeholder="Ex: 7" min="0">
                     </div>
 
                 </div>
@@ -74,12 +73,12 @@
                 <div class="contain">
                     <div class="icon">
                         <label for=""> <i class="fa-solid fa-moon"></i> Nombre de repas /jour :</label>
-                        <input type="number" required name="repas" value="4">
+                        <input type="number" required name="repas" id="repas" placeholder="Ex :2" min="1">
                     </div>
 
                     <div class="icon">
                         <label for=""> <i class="fa-solid fa-apple-whole"></i> Nombre de fruits & légumes /jour :</label>
-                        <input type="number" required name="fruits" value="5">
+                        <input type="number" required name="fruits" id="fruits" placeholder="Ex :5" min="0">
                     </div>
 
                 </div>
