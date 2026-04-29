@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/confirmation.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Réponse enregistrée</title>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- Icône succès animée -->
+    <div class="success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+    <h1 class="success-title">Réponse enregistrée !</h1>
+    <p class="success-sub">Merci pour votre participation à l'étude.</p>
+
+    <!-- Résumé des données enregistrées -->
+    <div class="recap-card">
+        <div class="recap-title">
+            <i class="fa-solid fa-clipboard-check"></i>
+            Vos informations enregistrées
+        </div>
+        <div class="recap-grid">
+            <div class="recap-item">
+                <span class="recap-label"><i class="fa-solid fa-cake-candles"></i> Âge</span>
+                <span class="recap-value">{{ ligne.Age | int }} ans</span>
+            </div>
+            <div class="recap-item">
+                <span class="recap-label"><i class="fa-solid fa-venus-mars"></i> Sexe</span>
+                <span class="recap-value recap-badge recap-{{ ligne.Sexe }}">{{ ligne.Sexe }}</span>
+            </div>
+            <div class="recap-item">
+                <span class="recap-label"><i class="fa-solid fa-ruler"></i> Taille</span>
+                <span class="recap-value">{{ ligne.Taille_cm }} m</span>
+            </div>
+            <div class="recap-item">
+                <span class="recap-label"><i class="fa-solid fa-weight-scale"></i> Poids</span>
+                <span class="recap-value">{{ ligne.Poids_kg }} kg</span>
+            </div>
+            <div class="recap-item">
+                <span class="recap-label"><i class="fa-solid fa-calculator"></i> IMC</span>
+                <span class="recap-value recap-imc">{{ ligne.IMC }}</span>
+            </div>
+            <div class="recap-item">
+                <span class="recap-label"><i class="fa-solid fa-dumbbell"></i> Sport / sem</span>
+                <span class="recap-value">{{ ligne.Seances_sport | int }} séances</span>
+            </div>
+            <div class="recap-item">
+                <span class="recap-label"><i class="fa-solid fa-moon"></i> Sommeil</span>
+                <span class="recap-value">{{ ligne.Sommeil_h | int }} h / jour</span>
+            </div>
+            <div class="recap-item">
+                <span class="recap-label"><i class="fa-solid fa-utensils"></i> Repas</span>
+                <span class="recap-value">{{ ligne.Repas_jour | int }} / jour</span>
+            </div>
+            <div class="recap-item">
+                <span class="recap-label"><i class="fa-solid fa-apple-whole"></i> Fruits & légumes</span>
+                <span class="recap-value">{{ ligne.Fruits_legumes | int }} / jour</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ Les 3 boutons d'action -->
+    <div class="action-buttons">
+
+        <!-- Modifier → formulaire pré-rempli -->
+        <a href="/modifier/{{ index }}" class="btn btn-modifier">
+            <i class="fa-solid fa-pen"></i>
+            Modifier le formulaire
+        </a>
+
+        <!-- Supprimer → supprime et retourne au dashboard -->
+        <form action="/supprimer/{{ index }}" method="POST"
+              onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer vos données ?')">
+            <button type="submit" class="btn btn-supprimer">
+                <i class="fa-solid fa-trash"></i>
+                Supprimer mes données
+            </button>
+        </form>
+
+        <!-- Analyser → dashboard -->
+        <a href="/analyse" class="btn btn-analyser">
+            <i class="fa-solid fa-chart-bar"></i>
+            Voir l'analyse
+        </a>
+
+    </div>
+
+    <p class="confidential">
+        <i class="fa-solid fa-lock"></i>
+        Vos données sont confidentielles et utilisées uniquement pour cette étude
+    </p>
+
+</div>
+
+</body>
+</html>

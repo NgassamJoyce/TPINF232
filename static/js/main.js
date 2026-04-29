@@ -12,4 +12,3 @@ overlay.addEventListener("click", () => {
     overlay.classList.remove("show");
 });
 
-

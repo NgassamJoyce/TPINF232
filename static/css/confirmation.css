@@ -1,0 +1,213 @@
+/* ═══════════════════════════════════════════════════
+   CONFIRMATION.CSS
+   static/css/confirmation.css
+═══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family : 'Plus Jakarta Sans', sans-serif;
+    background  : #f0f2f8;
+    min-height  : 100vh;
+    display     : flex;
+    align-items : center;
+    justify-content: center;
+    padding     : 24px 16px;
+}
+
+.page {
+    background   : #ffffff;
+    border-radius: 24px;
+    padding      : 48px 40px;
+    max-width    : 620px;
+    width        : 100%;
+    box-shadow   : 0 8px 40px rgba(0,0,0,0.10);
+    display      : flex;
+    flex-direction: column;
+    align-items  : center;
+    text-align   : center;
+    animation    : fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Icône succès ── */
+.success-icon {
+    width        : 80px;
+    height       : 80px;
+    background   : #d4f5ee;
+    border-radius: 50%;
+    display      : flex;
+    align-items  : center;
+    justify-content: center;
+    margin-bottom: 20px;
+    animation    : pop 0.4s ease 0.2s both;
+}
+
+.success-icon i {
+    font-size: 2.5rem;
+    color    : #00b894;
+}
+
+@keyframes pop {
+    0%   { transform: scale(0.5); opacity: 0; }
+    80%  { transform: scale(1.15); }
+    100% { transform: scale(1);   opacity: 1; }
+}
+
+/* ── Titres ── */
+.success-title {
+    font-size    : 1.8rem;
+    font-weight  : 800;
+    color        : #1a1d2e;
+    margin-bottom: 8px;
+}
+
+.success-sub {
+    color        : #8892a4;
+    font-size    : 0.95rem;
+    margin-bottom: 32px;
+}
+
+/* ── Carte récapitulatif ── */
+.recap-card {
+    width        : 100%;
+    background   : #f8f9fc;
+    border-radius: 16px;
+    padding      : 20px 24px;
+    margin-bottom: 32px;
+    text-align   : left;
+}
+
+.recap-title {
+    font-size    : 0.9rem;
+    font-weight  : 700;
+    color        : #6c5ce7;
+    margin-bottom: 16px;
+    display      : flex;
+    align-items  : center;
+    gap          : 8px;
+}
+
+.recap-grid {
+    display              : grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap                  : 12px;
+}
+
+.recap-item {
+    display       : flex;
+    flex-direction: column;
+    gap           : 4px;
+}
+
+.recap-label {
+    font-size  : 0.75rem;
+    color      : #8892a4;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display    : flex;
+    align-items: center;
+    gap        : 6px;
+}
+.recap-label i { color: #6c5ce7; font-size: 0.75rem; }
+
+.recap-value {
+    font-size  : 0.95rem;
+    font-weight: 700;
+    color      : #1a1d2e;
+}
+
+/* Badge sexe */
+.recap-badge {
+    display      : inline-block;
+    padding      : 2px 10px;
+    border-radius: 20px;
+    font-size    : 0.82rem;
+}
+.recap-homme { background: #dff0ff; color: #0984e3; }
+.recap-femme { background: #ede9ff; color: #6c5ce7; }
+.recap-autre { background: #fff0e0; color: #fd9644; }
+
+/* IMC coloré selon la valeur */
+.recap-imc { color: #00b894; }
+
+/* ── Boutons d'action ── */
+.action-buttons {
+    display       : flex;
+    flex-direction: column;
+    gap           : 12px;
+    width         : 100%;
+    margin-bottom : 24px;
+}
+
+/* Les forms dans les boutons ne doivent pas casser le layout */
+.action-buttons form { 
+    width: 100%; 
+}
+
+.btn {
+    display        : flex;
+    align-items    : center;
+    justify-content: center;
+    gap            : 10px;
+    width          : 100%;
+    padding        : 14px 20px;
+    border-radius  : 12px;
+    font-size      : 1rem;
+    font-weight    : 700;
+    font-family    : inherit;
+    cursor         : pointer;
+    border         : none;
+    text-decoration: none;
+    transition     : transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+
+.btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+.btn:active { transform: scale(0.98); }
+
+/* Modifier — bleu */
+.btn-modifier {
+    background: #dff0ff;
+    color     : #078df3;
+}
+.btn-modifier:hover { background: #c8e6ff; }
+
+/* Supprimer — rouge */
+.btn-supprimer {
+    background: #ffeaea;
+    color     : red;
+    width     : 100%;
+}
+.btn-supprimer:hover { background: #ffd5cc; }
+
+/* Analyser — violet (principal) */
+.btn-analyser {
+    background: #6c5ce7;
+    color     : #ffffff;
+    box-shadow: 0 4px 16px rgba(108,92,231,0.3);
+}
+.btn-analyser:hover { background: #5a4bd1; }
+
+/* ── Mention confidentialité ── */
+.confidential {
+    font-size : 0.78rem;
+    color     : #8892a4;
+    display   : flex;
+    align-items: center;
+    gap       : 6px;
+}
+.confidential i { color: #00b894; }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    .page          { padding: 32px 20px; }
+    .success-title { font-size: 1.4rem; }
+    .recap-grid    { grid-template-columns: 1fr; }
+}
